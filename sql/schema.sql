@@ -1,0 +1,16 @@
+CREATE DATABASE IF NOT EXISTS bidding_system;
+USE bidding_system;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  base_price DECIMAL(10,2) NOT NULL,
+  highest_bid DECIMAL(10,2) DEFAULT 0,
+  bidder_name VARCHAR(50)
+);
